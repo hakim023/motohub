@@ -1,0 +1,224 @@
+.header {
+  height: 120px;
+  /* Bu rəngi artıq istifadə etmirik, çünki fon şəkillə gələcək */
+  /* background: #162548; */
+  display: flex;
+  align-items: center;
+  padding: 0 40px;
+  height: 140px;
+  justify-content: space-between;
+  border-bottom: 6px solid #0d1a2e;
+
+  /* 🔥 Slayd fon üçün əlavə olunan hissə 🔥 */
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    animation: headerMotoBg 18s infinite ease-in-out;
+    z-index: 0;
+    filter: brightness(0.55); // fonu bir az qaraldır ki, yazılar oxunsun
+  }
+
+  /* İçdəki hər şeyi fonun üstünə qaldırırıq */
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+  /* 🔥 Slayd fon hissəsi bitdi 🔥 */
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    color: white;
+    cursor: pointer;
+  }
+
+  .header-logo {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .header-nav {
+    display: flex;
+    gap: 40px;
+  }
+
+  .header-nav-link {
+    color: white;
+    font-size: 18px;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .header-user {
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .header-chat-btn {
+    color: white;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .header-add-listing {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .header-fav-btn {
+    color: white;
+    position: relative;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 20px;
+  }
+
+  .header-fav-count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: #ef4444;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .header-cart {
+    position: relative;
+    background: #1d4ed8;
+    padding: 10px;
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+  }
+
+  .header-cart-count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: #ef4444;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .header-lang-wrapper {
+    position: relative;
+  }
+
+  .header-lang-btn {
+    background: transparent;
+    border: 1px solid white;
+    padding: 6px 10px;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+  }
+
+  .header-lang-dropdown {
+    position: absolute;
+    background: #1e293b;
+    border-radius: 6px;
+    overflow: hidden;
+    top: 105%;
+  }
+
+  .header-lang-item {
+    padding: 8px 14px;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+
+    &:hover {
+      background: #111827;
+    }
+  }
+
+  .header-logout-btn {
+    background: red;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: none;
+    color: white;
+    cursor: pointer;
+  }
+
+  .header-login-btn {
+    background: transparent;
+    border: 1px solid white;
+    padding: 8px 16px;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+  }
+
+  .header-login-link {
+    text-decoration: none;
+    color: white;
+    font-size: 15px;
+  }
+}
+
+/* 🔁 Background slayd animasiyası */
+@keyframes headerMotoBg {
+  0%,
+  33% {
+    background-image: url("../../img/motosy.jpg");
+  }
+  34%,
+  66% {
+    background-image: url("../../img/jouje.jpeg");
+  }
+  67%,
+  100% {
+    background-image: url("../../img/motosy.jpg");
+  }
+}
