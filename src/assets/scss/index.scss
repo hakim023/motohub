@@ -1,7 +1,16 @@
-@use "./pages/about";
-@use "./pages/header";
-@use "./variables";
+//pages
 @use "./pages/sales";
 @use "./pages/Accessories";
 @use "./pages/chat";
-@use "./pages/footer";
+@use "./pages//Favoritespages";
+@use "./pages/rent";
+@use "./pages/home";
+//components
+@use "./components/auth/login";
+@use "./components/auth/signup";
+@use "./components/AddListing";
+@use "./components/header";
+@use "./components/ProductCard.scss";
+@use "./components/footer";
+//variables
+@use "./variables";

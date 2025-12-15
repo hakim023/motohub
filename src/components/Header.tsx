@@ -14,8 +14,8 @@ import { useFavorites } from "../components/FavoritesContext";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { auth } from "../firebase";
 
-// SCSS
-import "../assets/scss/pages/_header.scss";
+
+import "../assets/scss/components/_header.scss";
 interface HeaderProps {
   onCartClick: () => void;
 }
@@ -47,16 +47,16 @@ const Header: React.FC<HeaderProps> = ({ onCartClick }) => {
 
   return (
     <header className="header">
-      {/* YUXARI HISSƏ (LOGO + NAV + USER) */}
+      
       <div className="header-top">
-        {/* LOGO */}
+       
         <div className="header-left" onClick={() => navigate("/")}>
           <motion.h1 whileHover={{ scale: 1.05 }} className="header-logo">
             <Motorbike size={40} /> Moto World
           </motion.h1>
         </div>
 
-        {/* NAVIGATION */}
+ 
         {user && (
           <nav className="header-nav">
             {[
@@ -73,7 +73,7 @@ const Header: React.FC<HeaderProps> = ({ onCartClick }) => {
           </nav>
         )}
 
-        {/* RIGHT SIDE */}
+     
         <div className="header-right">
           {user ? (
             <>
@@ -89,7 +89,7 @@ const Header: React.FC<HeaderProps> = ({ onCartClick }) => {
                 Elan əlavə et
               </Link>
 
-              {/* FAVORITES */}
+              
               <Link to="/favorites" className="header-fav-btn">
                 <Heart size={22} />
                 {favorites.length > 0 && (
@@ -97,7 +97,7 @@ const Header: React.FC<HeaderProps> = ({ onCartClick }) => {
                 )}
               </Link>
 
-              {/* CART */}
+             
               <div onClick={onCartClick} className="header-cart">
                 <ShoppingCart size={22} />
                 {totalItems > 0 && (
@@ -105,7 +105,7 @@ const Header: React.FC<HeaderProps> = ({ onCartClick }) => {
                 )}
               </div>
 
-              {/* LANGUAGE SWITCHER */}
+             
               <div className="header-lang-wrapper">
                 <button
                   onClick={() => setLangOpen(!langOpen)}
@@ -148,7 +148,6 @@ const Header: React.FC<HeaderProps> = ({ onCartClick }) => {
         </div>
       </div>
 
-      {/* AŞAĞI HISSƏ – SLIDER ARTIQ HEADER-IN İÇİNDƏDİR */}
    
     </header>
   );

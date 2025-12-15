@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { FaFacebookF, FaInstagram, FaYoutube, FaPhoneAlt } from "react-icons/fa";
 import { MdEmail, MdLocationOn } from "react-icons/md";
 import { Motorbike } from "lucide-react";
-import "../assets/scss/pages/_footer.scss";
+import "../assets/scss/components/_footer.scss";
 
 const Footer: React.FC = () => {
   return (

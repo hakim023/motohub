@@ -1,13 +1,9 @@
 import React, { useEffect, useState } from "react";
-import {
-  collection,
-  query,
-  onSnapshot,
-  addDoc,
-  orderBy,
-} from "firebase/firestore";
-import { db, auth } from "../firebase"; 
+import { collection, query, onSnapshot, addDoc, orderBy } from "firebase/firestore";
+import { db, auth } from "../firebase";
 import { onAuthStateChanged } from "firebase/auth";
+
+import "../assets/scss/pages/_chat.scss";
 
 const Chat: React.FC = () => {
   const [users, setUsers] = useState<any[]>([]);
@@ -17,9 +13,10 @@ const Chat: React.FC = () => {
   const [text, setText] = useState("");
 
   useEffect(() => {
-    onAuthStateChanged(auth, (user: any) => {
+    const unsub = onAuthStateChanged(auth, (user: any) => {
       setCurrentUser(user);
     });
+    return () => unsub();
   }, []);
 
   useEffect(() => {
@@ -41,10 +38,7 @@ const Chat: React.FC = () => {
         ? currentUser.uid + selectedUser.uid
         : selectedUser.uid + currentUser.uid;
 
-    const q = query(
-      collection(db, "chats", chatId, "messages"),
-      orderBy("time", "asc")
-    );
+    const q = query(collection(db, "chats", chatId, "messages"), orderBy("time", "asc"));
 
     const unsub = onSnapshot(q, (snapshot) => {
       const list: any[] = [];
@@ -56,7 +50,7 @@ const Chat: React.FC = () => {
   }, [selectedUser, currentUser]);
 
   const sendMessage = async () => {
-    if (!text.trim() || !selectedUser) return;
+    if (!text.trim() || !selectedUser || !currentUser) return;
 
     const chatId =
       currentUser.uid > selectedUser.uid
@@ -74,21 +68,17 @@ const Chat: React.FC = () => {
   };
 
   return (
-    <div style={styles.container}>
-      
-      <div style={styles.userList}>
-        <h2 style={styles.title}>Users</h2>
+    <div className="chat-page">
+      {/* USER LIST */}
+      <div className="chat-users">
+        <h2 className="chat-title">Users</h2>
 
         {users
           .filter((u) => u.uid !== currentUser?.uid)
           .map((u) => (
             <div
               key={u.uid}
-              style={{
-                ...styles.userItem,
-                background:
-                  selectedUser?.uid === u.uid ? "#334155" : "#1e293b",
-              }}
+              className={`chat-userItem ${selectedUser?.uid === u.uid ? "is-active" : ""}`}
               onClick={() => setSelectedUser(u)}
             >
               {u.displayName || u.email}
@@ -96,39 +86,37 @@ const Chat: React.FC = () => {
           ))}
       </div>
 
-      <div style={styles.chatSection}>
+      {/* CHAT SECTION */}
+      <div className="chat-section">
         {!selectedUser ? (
-          <h2 style={styles.title}>Select user to chat</h2>
+          <h2 className="chat-title">Select user to chat</h2>
         ) : (
           <>
-            <h2 style={styles.chatHeader}>
+            <h2 className="chat-header">
               Chat with: {selectedUser.displayName || selectedUser.email}
             </h2>
 
-            <div style={styles.messagesBox}>
+            <div className="chat-messages">
               {messages.map((msg, i) => (
                 <div
                   key={i}
-                  style={{
-                    ...styles.message,
-                    ...(msg.from === currentUser?.uid
-                      ? styles.myMessage
-                      : styles.theirMessage),
-                  }}
+                  className={`chat-message ${
+                    msg.from === currentUser?.uid ? "is-me" : "is-them"
+                  }`}
                 >
                   {msg.text}
                 </div>
               ))}
             </div>
 
-            <div style={styles.inputBox}>
+            <div className="chat-inputRow">
               <input
-                style={styles.input}
+                className="chat-input"
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 placeholder="Write a message..."
               />
-              <button style={styles.sendBtn} onClick={sendMessage}>
+              <button className="chat-sendBtn" onClick={sendMessage}>
                 Send
               </button>
             </div>
@@ -140,97 +128,3 @@ const Chat: React.FC = () => {
 };
 
 export default Chat;
-
-
-const styles: any = {
-  container: {
-    display: "flex",
-    height: "100vh",
-    background: "#141e38ff",
-    color: "white",
-  },
-
-  userList: {
-    width: "25%",
-    borderRight: "1px solid #1e293b",
-    padding: "20px",
-    overflowY: "auto",
-  },
-
-  title: {
-    fontSize: "20px",
-    marginBottom: "20px",
-  },
-
-  userItem: {
-    padding: "12px",
-    background: "#1e293b",
-    borderRadius: "8px",
-    marginBottom: "10px",
-    cursor: "pointer",
-  },
-
-  chatSection: {
-    width: "75%",
-    padding: "20px",
-    display: "flex",
-    flexDirection: "column",
-  },
-
-  chatHeader: {
-    fontSize: "18px",
-    marginBottom: "20px",
-  },
-
-  messagesBox: {
-    flex: 1,
-    background: "#8c9c1fff",
-    borderRadius: "8px",
-    padding: "15px",
-    overflowY: "auto",
-    display: "flex",
-    flexDirection: "column",
-  },
-
-  message: {
-    padding: "10px 14px",
-    borderRadius: "10px",
-    marginBottom: "10px",
-    maxWidth: "60%",
-    wordBreak: "break-word",
-  },
-
-  myMessage: {
-    background: "#3b82f6",
-    alignSelf: "flex-end",
-  },
-
-  theirMessage: {
-    background: "#29bd5dff",
-    alignSelf: "flex-start",
-  },
-
-  inputBox: {
-    display: "flex",
-    marginTop: "15px",
-  },
-
-  input: {
-    flex: 1,
-    padding: "10px",
-    borderRadius: "8px",
-    border: "none",
-    outline: "none",
-  },
-
-  sendBtn: {
-    marginLeft: "10px",
-    padding: "10px 14px",
-    borderRadius: "8px",
-    background: "#3b82f6",
-    border: "none",
-    color: "white",
-    fontWeight: "bold",
-    cursor: "pointer",
-  },
-};

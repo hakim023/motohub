@@ -8,6 +8,8 @@ import { Heart } from "lucide-react";
 import { db } from "../firebase";
 import { collection, getDocs } from "firebase/firestore";
 
+import "../assets/scss/pages/_sales.scss";
+
 const Sales: React.FC = () => {
   const { addItem } = useCart();
   const { toggleFavorite, isFavorite } = useFavorites();
@@ -26,9 +28,6 @@ const Sales: React.FC = () => {
     []
   );
 
-  // =============================
-  // FIREBASE SALES ELANLARI
-  // =============================
   useEffect(() => {
     const loadListings = async () => {
       try {
@@ -43,11 +42,8 @@ const Sales: React.FC = () => {
     loadListings();
   }, []);
 
-  // =============================
-  // FILTERLƏR + BİRLEŞDİRİLMİŞ LİST
-  // =============================
   const filtered = useMemo(() => {
-    let list = [...initialProducts, ...listings]; // ⭐ Firebase + Local data
+    let list = [...initialProducts, ...listings];
 
     if (search.trim()) {
       const q = search.toLowerCase();
@@ -89,35 +85,22 @@ const Sales: React.FC = () => {
   }, [search, brandFilter, maxMileage, priceRange, sortBy, listings]);
 
   return (
-    <div style={{ padding: 40, background: "#0f172a", minHeight: "100vh", color: "white" }}>
-      <h1 style={{ textAlign: "center", marginBottom: 30 }}>🛒 Motosiklet Satış</h1>
+    <div className="sales-page">
+      <h1 className="sales-title">🛒 Motosiklet Satış</h1>
 
       {/* ======== FİLTRLƏR ========== */}
-      <div style={{ display: "flex", justifyContent: "center", gap: 15, marginBottom: 30 }}>
+      <div className="sales-filters">
         <input
+          className="sales-input"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Axtar: model və ya marka"
-          style={{
-            padding: 10,
-            borderRadius: 8,
-            border: "1px solid #475569",
-            background: "#1e293b",
-            color: "white",
-            width: 200,
-          }}
         />
 
         <select
+          className="sales-select"
           value={brandFilter}
           onChange={(e) => setBrandFilter(e.target.value)}
-          style={{
-            padding: 10,
-            borderRadius: 8,
-            background: "#1e293b",
-            color: "white",
-            border: "1px solid #475569",
-          }}
         >
           <option value="All">Bütün markalar</option>
           {uniqueBrands.map((b) => (
@@ -128,15 +111,9 @@ const Sales: React.FC = () => {
         </select>
 
         <select
+          className="sales-select"
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-          style={{
-            padding: 10,
-            borderRadius: 8,
-            background: "#1e293b",
-            color: "white",
-            border: "1px solid #475569",
-          }}
         >
           <option value="relevance">Sıralama</option>
           <option value="price-asc">Qiymət: aşağı → yüksək</option>
@@ -147,71 +124,34 @@ const Sales: React.FC = () => {
       </div>
 
       {/* ======== MƏHSUL LİSTİ ========== */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
-          gap: 25,
-        }}
-      >
+      <div className="sales-grid">
         <AnimatePresence>
           {filtered.map((p) => (
-            <motion.div
-              key={p.id}
-              layout
-              style={{
-                background: "#1e293b",
-                borderRadius: 12,
-                boxShadow: "0 4px 14px rgba(0,0,0,0.4)",
-                overflow: "hidden",
-                paddingBottom: 15,
-              }}
-            >
-              <img
-                src={p.img}
-                alt={p.title}
-                style={{ width: "100%", height: 180, objectFit: "cover" }}
-              />
+            <motion.div key={p.id} layout className="sales-card">
+              <img src={p.img} alt={p.title} className="sales-img" />
 
-              <div style={{ padding: 15 }}>
-                <h3>{p.title}</h3>
-                <p style={{ color: "#f97316", fontWeight: 700 }}>{p.price} ₼</p>
+              <div className="sales-body">
+                <h3 className="sales-cardTitle">{p.title}</h3>
+                <p className="sales-price">{p.price} ₼</p>
 
                 {/* ❤️ FAVORİ BUTTON */}
                 <button
                   onClick={() => toggleFavorite(p)}
-                  style={{
-                    marginTop: 10,
-                    width: "100%",
-                    padding: 10,
-                    borderRadius: 8,
-                    border: "none",
-                    background: isFavorite(p.id) ? "#dc2626" : "#ef4444",
-                    color: "#fff",
-                    cursor: "pointer",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: 8,
-                  }}
+                  className={`sales-btn sales-btn--fav ${
+                    isFavorite(p.id) ? "is-fav" : ""
+                  }`}
                 >
-                  <Heart fill={isFavorite(p.id) ? "white" : "transparent"} />
+                  <Heart
+                    className="sales-heart"
+                    fill={isFavorite(p.id) ? "white" : "transparent"}
+                  />
                   {isFavorite(p.id) ? "Favoridən Sil" : "Favorilərə əlavə et"}
                 </button>
 
                 {/* 🔵 SƏBƏTƏ ƏLAVƏ ET */}
                 <button
                   onClick={() => addItem(p)}
-                  style={{
-                    marginTop: 10,
-                    width: "100%",
-                    padding: 10,
-                    borderRadius: 8,
-                    border: "none",
-                    background: "#1d4ed8",
-                    color: "#fff",
-                    cursor: "pointer",
-                  }}
+                  className="sales-btn sales-btn--cart"
                 >
                   Səbətə əlavə et
                 </button>
@@ -222,7 +162,7 @@ const Sales: React.FC = () => {
       </div>
 
       {filtered.length === 0 && (
-        <div style={{ textAlign: "center", marginTop: 40 }}>
+        <div className="sales-empty">
           <p>Heç bir motosiklet tapılmadı 😔</p>
         </div>
       )}

@@ -1,119 +1,134 @@
 .sales-page {
+  padding: 40px;
+  background: #0f172a;
   min-height: 100vh;
-  background-color: #f9fafb;
-  padding: 1.5rem;
+  color: #fff;
+}
 
-  .header {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 1.5rem;
+.sales-title {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 28px;
+  font-weight: 800;
+}
 
-    @media (min-width: 768px) {
-      flex-direction: row;
-      align-items: center;
-    }
+.sales-filters {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
 
-    h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      margin: 0;
-    }
+.sales-input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #475569;
+  background: #1e293b;
+  color: #fff;
+  width: 200px;
+  outline: none;
 
-    p {
-      font-size: 0.875rem;
-      color: #6b7280;
-    }
+  &:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+  }
+}
 
-    .cart-info {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
+.sales-select {
+  padding: 10px;
+  border-radius: 8px;
+  background: #1e293b;
+  color: #fff;
+  border: 1px solid #475569;
+  outline: none;
 
-      .user-icon {
-        background-color: #fff;
-        padding: 0.5rem;
-        border-radius: 9999px;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-        cursor: pointer;
-      }
+  &:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+  }
+}
 
-      .total-items {
-        font-weight: 600;
-        color: #111827;
-      }
-    }
+.sales-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.sales-card {
+  background: #1e293b;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  padding-bottom: 15px;
+}
+
+.sales-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.sales-body {
+  padding: 15px;
+}
+
+.sales-cardTitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.sales-price {
+  margin-top: 8px;
+  color: #f97316;
+  font-weight: 800;
+}
+
+.sales-btn {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: opacity 0.2s ease, transform 0.08s ease;
+
+  &:active {
+    transform: scale(0.99);
   }
 
-  .controls {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-
-    @media (min-width: 768px) {
-      grid-template-columns: repeat(4, 1fr);
-    }
-
-    input,
-    select {
-      padding: 0.75rem;
-      border-radius: 1rem;
-      border: 1px solid #d1d5db;
-      background-color: #e0caca;
-      width: 100%;
-    }
+  &:hover {
+    opacity: 0.95;
   }
+}
 
-  .price-slider {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    align-items: flex-start;
-    margin-bottom: 1.5rem;
+.sales-btn--fav {
+  background: #ef4444;
 
-    @media (min-width: 768px) {
-      flex-direction: row;
-      align-items: center;
-    }
-
-    input[type="range"] {
-      width: 100%;
-      height: 0.5rem;
-      border-radius: 0.5rem;
-      accent-color: #3b82f6;
-    }
-
-    .result {
-      margin-left: auto;
-      font-size: 0.875rem;
-      font-weight: 600;
-    }
+  &.is-fav {
+    background: #dc2626;
   }
+}
 
-  .grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
+.sales-btn--cart {
+  background: #1d4ed8;
+}
 
-    @media (min-width: 768px) {
-      grid-template-columns: repeat(3, 1fr);
-    }
-    @media (min-width: 1024px) {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  }
+.sales-heart {
+  width: 18px;
+  height: 18px;
+}
 
-  .empty-state {
-    margin-top: 2.5rem;
-    text-align: center;
-    color: #6b7280;
-    font-size: 1rem;
-
-    p {
-      font-size: 1.125rem;
-    }
-  }
+.sales-empty {
+  text-align: center;
+  margin-top: 40px;
+  opacity: 0.85;
 }

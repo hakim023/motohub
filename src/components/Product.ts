@@ -22,7 +22,7 @@ export const products: Product[] = [
   { id: 9, title: 'Yamaha MT-07', brand: 'Yamaha', price: 7500, mileage: 4000, year: 2018, img: 'src/assets/img/motosy.jpg', description: 'Versatile and reliable.' },
   { id: 10, title: 'Honda CB650R', brand: 'Honda', price: 8500, mileage: 3000, year: 2019, img: 'src/assets/img/jouje.jpeg', description: 'Modern roadster.' },
   { id: 11, title: 'Kawasaki Ninja 650', brand: 'Kawasaki', price: 9000, mileage: 4500, year: 2020, img: 'src/assets/img/motosy.jpg', description: 'Sporty and comfortable.' },
-  { id: 12, title: 'Suzuki SV650', brand: 'Suzuki', price: 7000, mileage: 6000, year: 2017, img: 'src/assets/img/jouje.jpeg'\\\, description: 'Great beginner bike.' },
+  { id: 12, title: 'Suzuki SV650', brand: 'Suzuki', price: 7000, mileage: 6000, year: 2017, img: 'src/assets/img/jouje.jpeg', description: 'Great beginner bike.' },
   { id: 13, title: 'Ducati Monster 821', brand: 'Ducati', price: 13000, mileage: 2500, year: 2019, img: 'src/assets/img/motosy.jpg', description: 'Naked bike with style.' },
   { id: 14, title: 'BMW F900R', brand: 'BMW', price: 11000, mileage: 3500, year: 2021, img: 'src/assets/img/jouje.jpeg', description: 'Modern naked sport bike.' },
   { id: 15, title: 'KTM Duke 790', brand: 'KTM', price: 9500, mileage: 4000, year: 2020, img: 'src/assets/img/motosy.jpg', description: 'Lightweight performance bike.' },

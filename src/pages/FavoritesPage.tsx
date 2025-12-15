@@ -4,106 +4,49 @@ import { useCart } from "../components/CartContext";
 import { Heart } from "lucide-react";
 import { Link } from "react-router-dom";
 
+import "../assets/scss/pages/_Favoritespages.scss";
+
 const FavoritesPage: React.FC = () => {
   const { favorites, toggleFavorite } = useFavorites();
   const { addItem } = useCart();
 
   return (
-    <div
-      style={{
-        padding: "40px",
-        minHeight: "60vh",
-        background: "#0f172a",
-        color: "white",
-      }}
-    >
-      <h1 style={{ marginBottom: 20 }}>Favorilərim</h1>
+    <div className="favorites-page">
+      <h1 className="favorites-title">Favorilərim</h1>
 
       {favorites.length === 0 ? (
-        <p style={{ opacity: 0.7 }}>Favorilərdə heç nə yoxdur.</p>
+        <p className="favorites-empty">Favorilərdə heç nə yoxdur.</p>
       ) : (
-        <div
-          style={{
-            display: "grid",
-            gap: 20,
-            gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))",
-          }}
-        >
+        <div className="favorites-grid">
           {favorites.map((product) => (
-            <div
-              key={product.id}
-              style={{
-                background: "#1e293b",
-                padding: 20,
-                borderRadius: 10,
-                boxShadow: "0 6px 14px rgba(0,0,0,0.3)",
-                display: "flex",
-                flexDirection: "column",
-              }}
-            >
+            <div key={product.id} className="favorites-card">
               <img
                 src={product.img}
                 alt={product.title}
-                style={{
-                  width: "100%",
-                  height: 160,
-                  objectFit: "cover",
-                  borderRadius: 8,
-                }}
+                className="favorites-img"
               />
 
-              <h3 style={{ marginTop: 10 }}>{product.title}</h3>
-              <p style={{ opacity: 0.8 }}>{product.price} ₼</p>
+              <h3 className="favorites-cardTitle">{product.title}</h3>
+              <p className="favorites-price">{product.price} ₼</p>
 
-              {/* ⭐ FAVORİDƏN ÇIXART */}
+            
               <button
                 onClick={() => toggleFavorite(product)}
-                style={{
-                  marginTop: 10,
-                  padding: "10px 14px",
-                  background: "#dc2626",
-                  borderRadius: 8,
-                  border: "none",
-                  color: "white",
-                  cursor: "pointer",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: 8,
-                }}
+                className="favorites-btn favorites-btn--danger"
               >
-                <Heart fill="white" /> Favoridən çıxart
+                <Heart className="favorites-heart" fill="white" />
+                Favoridən çıxart
               </button>
 
-              {/* 🛒 SƏBƏTƏ ƏLAVƏ ET */}
               <button
                 onClick={() => addItem(product)}
-                style={{
-                  marginTop: 10,
-                  padding: "10px 14px",
-                  background: "#1d4ed8",
-                  borderRadius: 8,
-                  border: "none",
-                  color: "white",
-                  cursor: "pointer",
-                }}
+                className="favorites-btn favorites-btn--primary"
               >
                 Səbətə əlavə et
               </button>
 
-              {/* 🛒 Məhsula bax */}
-              <Link
-                to="/satis"
-                style={{
-                  marginTop: 10,
-                  padding: "8px 14px",
-                  background: "#2563eb",
-                  borderRadius: 8,
-                  color: "white",
-                  textDecoration: "none",
-                  textAlign: "center",
-                }}
-              >
+           
+              <Link to="/satis" className="favorites-link">
                 Məhsula bax
               </Link>
             </div>
@@ -115,3 +58,4 @@ const FavoritesPage: React.FC = () => {
 };
 
 export default FavoritesPage;
+

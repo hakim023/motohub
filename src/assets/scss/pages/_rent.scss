@@ -1,0 +1,129 @@
+.rent-page {
+  padding: 40px;
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+
+.rent-title {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.rent-filters {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.rent-input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  width: 200px;
+  outline: none;
+
+  &:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+  }
+}
+
+.rent-select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+
+  &:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+  }
+}
+
+.rent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.rent-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.rent-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.rent-body {
+  padding: 15px;
+  flex-grow: 1;
+}
+
+.rent-cardTitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.rent-price {
+  margin-top: 8px;
+  font-weight: 800;
+  color: #ff6600;
+}
+
+.rent-btn {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: opacity 0.2s ease, transform 0.08s ease;
+
+  &:active {
+    transform: scale(0.99);
+  }
+
+  &:hover {
+    opacity: 0.95;
+  }
+}
+
+.rent-btn--chat {
+  background: #0ea5e9;
+}
+
+.rent-btn--fav {
+  background: #ef4444;
+
+  &.is-fav {
+    background: #dc2626;
+  }
+}
+
+.rent-btn--rent {
+  background: #1d4ed8;
+}
+
+.rent-heart {
+  width: 20px;
+  height: 20px;
+}

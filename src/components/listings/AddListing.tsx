@@ -1,8 +1,10 @@
 import React, { useState } from "react";
-import { db, auth, storage } from "../firebase";
+import { db, auth, storage } from "../../firebase";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { useNavigate } from "react-router-dom";
+
+import "../../assets/scss/components/_AddListing.scss";
 
 const AddListing: React.FC = () => {
   const navigate = useNavigate();
@@ -40,7 +42,6 @@ const AddListing: React.FC = () => {
       const storageRef = ref(storage, filePath);
 
       await uploadBytes(storageRef, imageFile);
-
       const imgURL = await getDownloadURL(storageRef);
 
       let collectionName = "";
@@ -62,11 +63,7 @@ const AddListing: React.FC = () => {
       alert("Elan uğurla əlavə edildi!");
 
       navigate(
-        category === "sales"
-          ? "/satis"
-          : category === "rent"
-          ? "/rent"
-          : "/accessories"
+        category === "sales" ? "/satis" : category === "rent" ? "/rent" : "/accessories"
       );
     } catch (err) {
       console.log(err);
@@ -77,31 +74,15 @@ const AddListing: React.FC = () => {
   };
 
   return (
-    <div
-      style={{
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        padding: 20,
-        minHeight: "100vh",
-        background: "#010d2aff",
-      }}
-    >
-      <div
-        style={{
-          width: "100%",
-          maxWidth: 420,     // ⭐ Daha kiçik və səliqəli
-          background: "white",
-          padding: 24,
-          borderRadius: 14,
-          boxShadow: "0 6px 18px rgba(0,0,0,0.1)",
-        }}
-      >
-        <h2 style={{ textAlign: "center", marginBottom: 20 }}>
-          Yeni Elan Əlavə Et
-        </h2>
+    <div className="addlisting-page">
+      <div className="addlisting-card">
+        <h2 className="addlisting-title">Yeni Elan Əlavə Et</h2>
 
-        <select value={category} onChange={(e) => setCategory(e.target.value)} style={inputStyle}>
+        <select
+          className="addlisting-input"
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
+        >
           <option value="">Kateqoriya seç</option>
           <option value="sales">Satış</option>
           <option value="rent">İcarə</option>
@@ -109,90 +90,57 @@ const AddListing: React.FC = () => {
         </select>
 
         <input
+          className="addlisting-input"
           placeholder="Motosiklet adı"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          style={inputStyle}
         />
 
         <input
+          className="addlisting-input"
           placeholder="Qiymət"
           type="number"
           value={price}
           onChange={(e) => setPrice(e.target.value)}
-          style={inputStyle}
         />
 
         <input
+          className="addlisting-input"
           placeholder="Brand"
           value={brand}
           onChange={(e) => setBrand(e.target.value)}
-          style={inputStyle}
         />
 
-        <input type="file" accept="image/*" onChange={handleFile} style={{ ...inputStyle, padding: 8 }} />
+        <input
+          className="addlisting-input addlisting-file"
+          type="file"
+          accept="image/*"
+          onChange={handleFile}
+        />
 
         {preview && (
-          <div
-            style={{
-              width: "100%",
-              height: 170,           // ⭐ Daha kiçik şəkil
-              borderRadius: 10,
-              overflow: "hidden",
-              marginBottom: 15,
-              border: "1px solid #e5e7eb",
-            }}
-          >
-            <img
-              src={preview}
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-              }}
-            />
+          <div className="addlisting-preview">
+            <img className="addlisting-previewImg" src={preview} alt="preview" />
           </div>
         )}
 
         <textarea
+          className="addlisting-input addlisting-textarea"
           placeholder="Açıqlama"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          style={{ ...inputStyle, height: 90 }}
         />
 
         <button
+          className={`addlisting-button ${loading ? "is-loading" : ""}`}
           onClick={handleAdd}
           disabled={loading}
-          style={{
-            width: "100%",
-            padding: 12,
-            background: loading ? "#9ca3af" : "#2563eb",
-            color: "white",
-            borderRadius: 10,
-            border: "none",
-            cursor: "pointer",
-            fontSize: 16,
-            fontWeight: 600,
-            marginTop: 10,
-          }}
         >
           {loading ? "Yüklənir..." : "Elanı paylaş"}
         </button>
       </div>
     </div>
   );
-};
-
-const inputStyle: React.CSSProperties = {
-  width: "100%",
-  padding: "10px 12px",
-  marginBottom: 12,
-  borderRadius: 10,
-  border: "1px solid #d1d5db",
-  background: "#f9fafb",
-  fontSize: 14,
-  outline: "none",
 };
 
 export default AddListing;

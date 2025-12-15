@@ -4,9 +4,6 @@ import { auth } from "../firebase";
 
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   const [user, setUser] = React.useState<any>(undefined); 
-  // undefined → loading deməkdir
-  // null → user yoxdur deməkdir
-
   React.useEffect(() => {
     const unsubscribe = auth.onAuthStateChanged((usr) => {
       setUser(usr || null);
@@ -15,7 +12,7 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
     return unsubscribe;
   }, []);
 
-  // ⏳ 1️⃣ HƏLƏ USER YÜKLƏNİR
+
   if (user === undefined) {
     return (
       <p style={{ textAlign: "center", marginTop: 50, color: "white" }}>
@@ -23,13 +20,10 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
       </p>
     );
   }
-
-  // ❌ 2️⃣ LOGIN YOXDUR → LOGINƏ AT
   if (user === null) {
     return <Navigate to="/login" replace />;
   }
 
-  // ✅ 3️⃣ LOGIN VAR → SƏHİFƏYƏ GİR
   return children;
 };
 
