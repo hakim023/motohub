@@ -16,7 +16,7 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   if (user === undefined) {
     return (
       <p style={{ textAlign: "center", marginTop: 50, color: "white" }}>
-        Yüklənir...
+        Yüklənir
       </p>
     );
   }

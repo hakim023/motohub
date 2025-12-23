@@ -1,17 +1,21 @@
 .header {
-  height: 120px;
-  /* Bu rəngi artıq istifadə etmirik, çünki fon şəkillə gələcək */
-  /* background: #162548; */
+  /* Səndə iki dəfə height var idi — birini saxladım */
+  height: 140px;
+
   display: flex;
   align-items: center;
-  padding: 0 40px;
-  height: 140px;
+  padding: 0 30px;
   justify-content: space-between;
-  border-bottom: 6px solid #0d1a2e;
 
-  /* 🔥 Slayd fon üçün əlavə olunan hissə 🔥 */
-  position: relative;
+  border-bottom: 3px solid #0d1a2e;
+
+  /* Slayd fon */
+  position: sticky; /* 2025: sticky header */
+  top: 0;
+  z-index: 50;
   overflow: hidden;
+
+  transition: background 200ms ease, box-shadow 200ms ease, transform 200ms ease;
 
   &::before {
     content: "";
@@ -21,21 +25,58 @@
     background-position: center;
     animation: headerMotoBg 18s infinite ease-in-out;
     z-index: 0;
-    filter: brightness(0.55); // fonu bir az qaraldır ki, yazılar oxunsun
+    filter: brightness(0.52) saturate(1.05);
+    transform: scale(1.02);
   }
 
-  /* İçdəki hər şeyi fonun üstünə qaldırırıq */
+  /* 2025: üst qat "glass" overlay */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(
+        circle at 20% 20%,
+        rgba(255, 255, 255, 0.08),
+        transparent 45%
+      ),
+      radial-gradient(
+        circle at 80% 10%,
+        rgba(29, 78, 216, 0.18),
+        transparent 45%
+      ),
+      linear-gradient(to bottom, rgba(10, 12, 18, 0.55), rgba(10, 12, 18, 0.35));
+    pointer-events: none;
+  }
+
+  /* İçdəkiləri fonun üstünə qaldırırıq */
   > * {
     position: relative;
     z-index: 1;
   }
-  /* 🔥 Slayd fon hissəsi bitdi 🔥 */
 
   .header-top {
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: 100%;
+
+    /* 2025: glass container */
+    padding: 14px 16px;
+    border-radius: 18px;
+
+    background: rgba(15, 18, 28, 0.35);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+  }
+
+  &.is-scrolled .header-top {
+    background: rgba(12, 14, 20, 0.52);
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 16px 44px rgba(0, 0, 0, 0.36);
   }
 
   .header-left {
@@ -43,171 +84,575 @@
     align-items: center;
     color: white;
     cursor: pointer;
+    user-select: none;
   }
 
   .header-logo {
     margin: 0;
-    font-size: 32px;
-    font-weight: 700;
+    font-size: 28px;
+    font-weight: 800;
     display: flex;
     align-items: center;
     gap: 10px;
+    letter-spacing: 0.2px;
+
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 26px rgba(0, 0, 0, 0.25);
+    }
+
+    .logo-text {
+      font-weight: 850;
+    }
+  }
+
+  /* NAV + underline slider */
+  .header-nav-wrap {
+    position: relative;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-width: 260px;
+
+    @media (min-width: 900px) {
+      display: flex;
+    }
   }
 
   .header-nav {
     display: flex;
-    gap: 40px;
+    gap: 14px;
+    padding: 8px;
+    border-radius: 16px;
+
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
   }
 
   .header-nav-link {
-    color: white;
-    font-size: 18px;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 16px;
     text-decoration: none;
-    font-weight: 500;
+    font-weight: 650;
+
+    padding: 10px 12px;
+    border-radius: 14px;
+    transition: transform 140ms ease, background 160ms ease, color 160ms ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.98);
+      transform: translateY(-1px);
+    }
+
+    &.is-active {
+      color: rgba(255, 255, 255, 0.98);
+    }
+  }
+
+  .nav-indicator {
+    position: absolute;
+    bottom: -5px;
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.88);
+    filter: drop-shadow(0 10px 16px rgba(255, 255, 255, 0.16));
   }
 
   .header-right {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 14px;
   }
 
   .header-user {
-    color: white;
-    font-size: 1rem;
-    font-weight: 600;
-    display: flex;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.95rem;
+    font-weight: 650;
+    display: none;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
+    max-width: 220px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    @media (min-width: 1100px) {
+      display: flex;
+    }
   }
 
-  .header-chat-btn {
-    color: white;
-    background: rgba(255, 255, 255, 0.2);
-    padding: 8px 16px;
-    border-radius: 8px;
+  /* Sənin chat buttonunu “chip” tərzinə saldım */
+  .header-chat-btn,
+  .header-chip-btn {
+    color: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 10px 14px;
+    border-radius: 14px;
     text-decoration: none;
-    font-weight: 600;
+    font-weight: 700;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
+
+    transition: transform 120ms ease, background 160ms ease, border 160ms ease;
+
+    &:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    &:active {
+      transform: translateY(0px) scale(0.98);
+    }
   }
 
+  /* CTA (Elan əlavə et) — sənin class adı eyni qalır */
   .header-add-listing {
-    color: white;
+    color: rgba(255, 255, 255, 0.95);
     text-decoration: none;
-    font-weight: 500;
-  }
+    font-weight: 800;
 
-  .header-fav-btn {
-    color: white;
-    position: relative;
-    background: rgba(255, 255, 255, 0.15);
-    padding: 10px;
-    border-radius: 10px;
-    text-decoration: none;
-    font-size: 20px;
-  }
-
-  .header-fav-count {
-    position: absolute;
-    top: -6px;
-    right: -6px;
-    background: #ef4444;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    color: white;
-    font-size: 10px;
-    font-weight: 700;
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
+    gap: 10px;
+
+    padding: 11px 14px;
+    border-radius: 16px;
+
+    background: rgba(29, 78, 216, 0.22);
+    border: 1px solid rgba(29, 78, 216, 0.32);
+
+    position: relative;
+    overflow: hidden;
+
+    transition: transform 120ms ease, background 160ms ease, border 160ms ease;
+
+    &:hover {
+      transform: translateY(-1px);
+      background: rgba(29, 78, 216, 0.28);
+      border-color: rgba(29, 78, 216, 0.45);
+    }
+
+    &:active {
+      transform: translateY(0px) scale(0.98);
+    }
+
+    .cta-glow {
+      position: absolute;
+      inset: -40px;
+      background: radial-gradient(
+        circle at 30% 30%,
+        rgba(255, 255, 255, 0.18),
+        transparent 55%
+      );
+      opacity: 0;
+      transition: opacity 220ms ease;
+      pointer-events: none;
+    }
+
+    &:hover .cta-glow {
+      opacity: 1;
+    }
   }
 
-  .header-cart {
+  /* Icon buttons (fav/cart) */
+  .header-fav-btn,
+  .header-cart,
+  .header-icon-btn {
+    color: rgba(255, 255, 255, 0.92);
     position: relative;
-    background: #1d4ed8;
+
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
     padding: 10px;
-    border-radius: 12px;
-    color: white;
+    border-radius: 14px;
+
+    text-decoration: none;
     cursor: pointer;
+
+    transition: transform 120ms ease, background 160ms ease, border 160ms ease;
+
+    &:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    &:active {
+      transform: translateY(0px) scale(0.98);
+    }
   }
 
-  .header-cart-count {
+  /* Cart-a sənin mavi accentini saxladım */
+  .header-cart {
+    background: rgba(29, 78, 216, 0.28);
+    border-color: rgba(29, 78, 216, 0.35);
+
+    &:hover {
+      background: rgba(29, 78, 216, 0.34);
+      border-color: rgba(29, 78, 216, 0.48);
+    }
+  }
+
+  .header-fav-count,
+  .header-cart-count,
+  .badge-count {
     position: absolute;
     top: -6px;
     right: -6px;
-    background: #ef4444;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
+
+    background: rgba(239, 68, 68, 0.95);
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+
     color: white;
-    font-size: 10px;
-    font-weight: 700;
+    font-size: 11px;
+    font-weight: 900;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
+    box-shadow: 0 10px 18px rgba(239, 68, 68, 0.25);
   }
 
+  /* Language */
   .header-lang-wrapper {
     position: relative;
   }
 
   .header-lang-btn {
-    background: transparent;
-    border: 1px solid white;
-    padding: 6px 10px;
-    border-radius: 6px;
-    color: white;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 10px 12px;
+    border-radius: 14px;
+    color: rgba(255, 255, 255, 0.92);
     cursor: pointer;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    transition: transform 120ms ease, background 160ms ease, border 160ms ease;
+
+    &:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .chev {
+      width: 8px;
+      height: 8px;
+      border-right: 2px solid rgba(255, 255, 255, 0.75);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.75);
+      transform: rotate(45deg);
+      transition: transform 160ms ease;
+
+      &.open {
+        transform: rotate(-135deg);
+      }
+    }
   }
 
   .header-lang-dropdown {
     position: absolute;
-    background: #1e293b;
-    border-radius: 6px;
+    right: 0;
+    top: calc(100% + 10px);
+
+    background: rgba(15, 18, 28, 0.88);
+    border-radius: 16px;
     overflow: hidden;
-    top: 105%;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+
+    min-width: 140px;
+    padding: 8px;
   }
 
   .header-lang-item {
-    padding: 8px 14px;
-    color: white;
+    width: 100%;
+    text-align: left;
+
+    padding: 10px 12px;
+    border-radius: 12px;
+
+    color: rgba(255, 255, 255, 0.9);
     cursor: pointer;
-    transition: 0.2s;
+
+    transition: background 160ms ease, transform 120ms ease;
+    background: transparent;
+    border: 0;
 
     &:hover {
-      background: #111827;
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      transform: translateY(0px) scale(0.99);
     }
   }
 
   .header-logout-btn {
-    background: red;
-    padding: 8px 14px;
-    border-radius: 8px;
-    border: none;
-    color: white;
+    background: rgba(239, 68, 68, 0.18);
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(239, 68, 68, 0.28);
+    color: rgba(255, 235, 235, 0.95);
     cursor: pointer;
+
+    transition: transform 120ms ease, background 160ms ease, border 160ms ease;
+
+    &:hover {
+      transform: translateY(-1px);
+      background: rgba(239, 68, 68, 0.24);
+      border-color: rgba(239, 68, 68, 0.38);
+    }
+
+    &:active {
+      transform: translateY(0px) scale(0.98);
+    }
   }
 
+  /* Login */
   .header-login-btn {
-    background: transparent;
-    border: 1px solid white;
-    padding: 8px 16px;
-    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 10px 14px;
+    border-radius: 14px;
     color: white;
     cursor: pointer;
+
+    transition: transform 120ms ease, background 160ms ease, border 160ms ease;
+
+    &:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    &:active {
+      transform: translateY(0px) scale(0.98);
+    }
   }
 
   .header-login-link {
     text-decoration: none;
-    color: white;
+    color: rgba(255, 255, 255, 0.92);
     font-size: 15px;
+    font-weight: 750;
+  }
+
+  /* Magnetic helpers (TSX-də var) */
+  .magnetic-wrap {
+    display: inline-flex;
+    align-items: center;
+  }
+  .magnetic-inner {
+    display: inline-flex;
+  }
+  .magnetic-content {
+    display: inline-flex;
+  }
+
+  /* Mobile toggle (hamburger) */
+  .header-mobile-toggle {
+    display: inline-flex;
+
+    @media (min-width: 900px) {
+      display: none;
+    }
+  }
+
+  /* Desktop-da nav var, mobil-də drawer */
+  @media (max-width: 899px) {
+    .header-nav-wrap {
+      display: none;
+    }
   }
 }
 
-/* 🔁 Background slayd animasiyası */
+/* Mobile drawer (TSX-dəki class-lar) */
+.mobile-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  z-index: 60;
+
+  display: flex;
+  justify-content: flex-end;
+  padding: 14px;
+}
+
+.mobile-drawer {
+  width: min(360px, 92vw);
+  border-radius: 18px;
+  background: rgba(15, 18, 28, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.mobile-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 14px 10px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mobile-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 850;
+  color: rgba(255, 255, 255, 0.92);
+
+  .logo-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+}
+
+.mobile-links {
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.mobile-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 12px 12px;
+  border-radius: 14px;
+  text-decoration: none;
+
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.92);
+
+  transition: background 160ms ease, border 160ms ease, transform 120ms ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.09);
+    transform: translateY(-1px);
+  }
+
+  &.is-active {
+    border-color: rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  &.mobile-cta {
+    font-weight: 900;
+    background: rgba(29, 78, 216, 0.24);
+    border-color: rgba(29, 78, 216, 0.34);
+  }
+}
+
+.mobile-row {
+  display: flex;
+  gap: 8px;
+}
+
+.mobile-icon {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 12px 12px;
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.92);
+  cursor: pointer;
+  text-decoration: none;
+  position: relative;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.09);
+  }
+
+  span {
+    opacity: 0.92;
+    font-weight: 750;
+  }
+}
+
+.mobile-lang {
+  flex: 1;
+  padding: 12px;
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.92);
+
+  display: grid;
+  gap: 10px;
+
+  .mobile-lang-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .chip {
+    border-radius: 999px;
+    padding: 8px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.07);
+    color: rgba(255, 255, 255, 0.92);
+    cursor: pointer;
+
+    &.active {
+      background: rgba(255, 255, 255, 0.92);
+      color: #101014;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+  }
+}
+
+.mobile-logout {
+  width: 100%;
+  border-radius: 14px;
+  padding: 12px;
+
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid rgba(239, 68, 68, 0.28);
+  color: rgba(255, 235, 235, 0.95);
+
+  cursor: pointer;
+}
+
+/* 🔁 Background slayd animasiyası — sənin kimi saxladım */
 @keyframes headerMotoBg {
   0%,
   33% {

@@ -10,7 +10,7 @@ MotoHub is a web platform aimed at boosting motorcycle usage in Azerbaijan by of
 - Search and filtering (planned)
 - Responsive UI (planned)
 
-## 🛠 Tech Stack
+## Tech Stack
 
 - React
 - TypeScript

@@ -12,11 +12,11 @@ export interface MotoAccessory {
 
 export const motoAccessories: MotoAccessory[] = [
   { id: 1, name: "AGV K6 Helmet", category: "Helmet", brand: "AGV", price: 450, image:agvK6, description: "Lightweight and aerodynamic full-face helmet.", stock: 12 },
-  { id: 2, name: "AGV Pista GP R Helmet", category: "Helmet", brand: "AGV", price: 1200, image: "/images/accessories/agv-pista.jpg", description: "Top racing helmet for professionals.", stock: 5 },
+  { id: 2, name: "AGV Pista GP R Helmet", category: "Helmet", brand: "AGV", price: 1200, image: "src/assets/img/ehtiyyat.webp", description: "Top racing helmet for professionals.", stock: 5 },
   { id: 3, name: "Shoei RF-1400 Helmet", category: "Helmet", brand: "Shoei", price: 550, image: "src/assets/img/Yamaha.webp", description: "Premium helmet with superior aerodynamics.", stock: 10 },
   { id: 4, name: "Bell Qualifier Helmet", category: "Helmet", brand: "Bell", price: 250, image: "https://wallpaper.forfun.com/fetch/09/09b943cff7484685cb2d981348bdd75f.jpeg", description: "Affordable full-face helmet for daily use.", stock: 20 },
   { id: 5, name: "Alpinestars GP Pro Gloves", category: "Gloves", brand: "Alpinestars", price: 120, image: "https://wallpapercat.com/w/full/1/8/f/4634-2560x1440-desktop-hd-motorcycle-wallpaper.jpg", description: "High-performance racing gloves with reinforced protection.", stock: 20 },
-  { id: 6, name: "Dainese Carbon Gloves", category: "Gloves", brand: "Dainese", price: 150, image: "/images/accessories/dainese-gloves.jpg", description: "Carbon fiber knuckle protection.", stock: 15 },
+  { id: 6, name: "Dainese Carbon Gloves", category: "Gloves", brand: "Dainese", price: 150, image: "src/assets/img/motosy.jpg", description: "Carbon fiber knuckle protection.", stock: 15 },
   { id: 7, name: "REV'IT! Sand 4 Gloves", category: "Gloves", brand: "REV'IT!", price: 90, image: "/images/accessories/revit-sand4.jpg", description: "Comfortable summer gloves.", stock: 25 },
   { id: 8, name: "Dainese Racing Jacket", category: "Jacket", brand: "Dainese", price: 550, image: "/images/accessories/dainese-jacket.jpg", description: "Premium leather jacket with CE protection.", stock: 8 },
   { id: 9, name: "Alpinestars GP Plus R V3 Jacket", category: "Jacket", brand: "Alpinestars", price: 600, image: "/images/accessories/alpinestars-jacket.jpg", description: "Top racing leather jacket.", stock: 6 },
